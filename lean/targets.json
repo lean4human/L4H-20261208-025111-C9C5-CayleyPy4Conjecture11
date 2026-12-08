@@ -9,5 +9,76 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-025111-C9C5-CayleyPy4Conjecture11",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following diameter formula hold for every integer $n\\ge 6$ in the Cayley graph defined below?\n$$\nD_4(n)=\n\\begin{cases}\n\\dfrac{n(n-1)}{6}-1, & n\\equiv 0,1\\pmod{3},\\\\\n\\dfrac{n(n-1)}{6}+\\dfrac{2}{3}, & n\\equiv 2\\pmod{3}.\n\\end{cases}\n$$",
+          "title": "CayleyPy-4 Conjecture 11 on the Diameter for Consecutive Four-Cycles",
+          "value": "The diameter is the largest number of consecutive four-cycle moves needed to transform one permutation into another. The conjecture specifies an exact value for each residue class modulo three."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 6$，下述凯莱图的直径是否满足以下公式？\n$$\nD_4(n)=\n\\begin{cases}\n\\dfrac{n(n-1)}{6}-1, & n\\equiv 0,1\\pmod{3},\\\\\n\\dfrac{n(n-1)}{6}+\\dfrac{2}{3}, & n\\equiv 2\\pmod{3}.\n\\end{cases}\n$$",
+          "title": "CayleyPy-4 猜想 11：连续四循环生成的凯莱图直径",
+          "value": "直径衡量任意两个置换之间最少需要多少次连续四循环操作，再对所有置换对取最大值。猜想按模三余数逐类给出这个最大值的精确公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Chervov",
+          "F. Levkovich-Maslyuk",
+          "A. Smolensky",
+          "F. Khafizov",
+          "I. Kiselev",
+          "D. Melnikov",
+          "I. Koltsov",
+          "S. Kudashev",
+          "D. Shiltsov",
+          "M. Obozov",
+          "S. Krymskii",
+          "V. Kirova",
+          "E. V. Konstantinova",
+          "A. Soibelman",
+          "S. Galkin",
+          "L. Grunwald",
+          "A. Kotov",
+          "A. Alexandrov",
+          "S. Lytkin",
+          "D. Fedoriaka",
+          "A. Chevychelov",
+          "Z. Kogan",
+          "A. Natyrova",
+          "L. Cheldieva",
+          "O. Nikitina",
+          "S. Fironov",
+          "A. Vakhrushev",
+          "A. Lukyanenko",
+          "V. Ilin",
+          "D. Gorodkov",
+          "N. Bogachev",
+          "I. Gaiur",
+          "M. Zaitsev",
+          "F. Petrov",
+          "L. Petrov",
+          "T. Gaintseva",
+          "A. Gavrilova",
+          "M. N. Smirnov",
+          "N. Kalinin",
+          "A. Khan",
+          "K. Jung",
+          "H. Mousset",
+          "H. Isambert",
+          "O. Debeaupuis"
+        ],
+        "locator": "§8.5, Conjecture 11, printed p. 57, complete k = 4 clause for every n ≥ 6.",
+        "path": "README.md",
+        "prior_credit": "Chervov et al. printed the diameter formula as Conjecture 11. The stated lower bound in their Theorem 5 already implies a contradiction at n = 6. Its proof reverses the parity convention for the generated subgroup, whereas §8.1 gives the even-k symmetric-group setting. The fixed TrureTuring theorem supplies a Lean refutation via explicit four-cycle products and the reversal permutation.",
+        "revision": "ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
+        "sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7"
+      },
+      "state": "preparing",
+      "target_digest": "e0e088e4c74f2b4531a09168381161cfe7a7a3c33d3dd9af05f3acbfbc68419d"
+    }
+  }
 }
