@@ -1,0 +1,148 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following diameter formula hold for every integer $n\\ge 6$ in the Cayley graph defined below?",
+      "id": "universal-range",
+      "lean_fragment": "∀ n : ℕ, 6 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge joins $g$ to $gs$ for each $s\\in\\{c_i,c_i^{-1}:0\\le i\\le n-4\\}$.",
+      "id": "group-and-edges",
+      "lean_fragment": "SimpleGraph.mulCayley (CayleyPy4Conjecture11.generators n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0\\le i\\le n-4$, take the cycle $c_i=(i\\ i+1\\ i+2\\ i+3)$ and its inverse.",
+      "id": "consecutive-generators",
+      "lean_fragment": "g = CayleyPy4Conjecture11.cycle n i h ∨ g = (CayleyPy4Conjecture11.cycle n i h)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $D_4(n)$ is the diameter in the undirected shortest-path metric on the full symmetric group.",
+      "id": "diameter-meaning",
+      "lean_fragment": "∃ d : ℕ, (CayleyPy4Conjecture11.graph n).ediam = (d : ℕ∞) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{n(n-1)}{6}-1, & n\\equiv 0,1\\pmod{3}",
+      "id": "residues-zero-one",
+      "lean_fragment": "else (n : ℚ) * ((n : ℚ) - 1) / 6 - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{n(n-1)}{6}+\\dfrac{2}{3}, & n\\equiv 2\\pmod{3}",
+      "id": "residue-two",
+      "lean_fragment": "if n % 3 = 2 then (n : ℚ) * ((n : ℚ) - 1) / 6 + 2 / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the full symmetric group, both directions of each nonwrapped four-cycle, and the finite diameter formula at every rank from six. The pinned formal refutation uses the reversal at rank six, whose distance from the identity is five while the formula gives four.",
+      "credit": "A. Chervov and coauthors state Conjecture 11 in arXiv:2603.22195v1, §8.5, p. 57 (2026). Their Theorem 5, pp. 55–56, already gives at least five at (k,n) = (4,6), which refutes the printed universal formula. Its proof reverses the parity cases for the subgroup, and §8.1 gives the applicable even-k setting. The pinned TrureTuring declaration ConsecutiveFourCycleDiameterRefutation.result checks the counterexample in Lean.",
+      "motivation": "The diameter measures the largest shortest number of consecutive four-cycle moves between two permutations. The printed conjecture gives a value in each residue class modulo three.",
+      "statement": "Does the following diameter formula hold for every integer $n\\ge 6$ in the Cayley graph defined below?\n$$\nD_4(n)=\n\\begin{cases}\n\\dfrac{n(n-1)}{6}-1, & n\\equiv 0,1\\pmod{3},\\\\\n\\dfrac{n(n-1)}{6}+\\dfrac{2}{3}, & n\\equiv 2\\pmod{3}.\n\\end{cases}\n$$",
+      "title": "CayleyPy-4 Conjecture 11 on the Diameter for Consecutive Four-Cycles"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标覆盖整个对称群，包含每个不跨首尾的连续四循环及其逆元，并对每个 n≥6 断言有限直径等于原印公式。固定上游的形式化反例取 n=6，反序置换离单位元恰为五步，而公式给出四。",
+      "credit": "A. Chervov 等在 2026 年的 arXiv:2603.22195v1 第 8.5 节第 57 页提出猜想 11。同文第 55–56 页定理 5 的书面下界在 (k,n)=(4,6) 时已给出至少五，足以否证原印全称等式。其证明段落颠倒了生成子群的奇偶情形，第 8.1 节给出本题适用的偶数 k 情形。固定 TrureTuring 声明 ConsecutiveFourCycleDiameterRefutation.result 在 Lean 中验证这一反例。",
+      "motivation": "直径是两个置换之间所需最少步数的最大值，每步可用一个连续四循环或其逆元。原猜想按模三余数给出直径的精确值。",
+      "statement": "对每个整数 $n\\ge 6$，下述凯莱图的直径是否满足以下公式？\n$$\nD_4(n)=\n\\begin{cases}\n\\dfrac{n(n-1)}{6}-1, & n\\equiv 0,1\\pmod{3},\\\\\n\\dfrac{n(n-1)}{6}+\\dfrac{2}{3}, & n\\equiv 2\\pmod{3}.\n\\end{cases}\n$$",
+      "title": "CayleyPy-4 猜想 11：连续四循环生成的凯莱图直径"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-025111-C9C5-CayleyPy4Conjecture11",
+  "review_scope": {
+    "boundary_cases": "The first allowed rank is six. The exact list of six generators and their action were checked in Lean. The formula gives four there and the reversal is at distance five.",
+    "correspondence": {
+      "conclusion": "For each eligible rank the graph diameter is finite and is exactly the applicable rational branch.",
+      "correspondence": "Fin n realizes the positions, Equiv.Perm the full group, List.formPerm the forward cycles, mulCayley the undirected right edges, and ediam the extended natural diameter. The proposition has the printed positive direction.",
+      "definitions": "The group is S_n on {0,…,n−1}, with right edges for nonwrapped consecutive four-cycles and their inverses, and shortest-path diameter.",
+      "hypotheses": "k is fixed at four. Every integer n ≥ 6 is included, equivalently every natural n ≥ 6.",
+      "reviewer": "site-review-Ethht36VxI2pFnqpQQBzxX0E2NxbU9CAAySMOGVF-Mw",
+      "scope": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "source_statement": "Conjecture 11 prints the piecewise D₄(n) formula starting at n = 6."
+    },
+    "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+    "domains": "n ranges over natural numbers at least six, starting indices are bounded by i + 4 ≤ n, and the generators act on Fin n.",
+    "nonvacuity": "At six the group has 720 vertices, all reached by the inverse-closed moves in an independent enumeration. The quantifier covers all three residue classes.",
+    "preparer": "site-publication-ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
+    "reviewer": "site-review-Ethht36VxI2pFnqpQQBzxX0E2NxbU9CAAySMOGVF-Mw",
+    "source_sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7",
+    "target_digest": "e0e088e4c74f2b4531a09168381161cfe7a7a3c33d3dd9af05f3acbfbc68419d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Chervov",
+      "F. Levkovich-Maslyuk",
+      "A. Smolensky",
+      "F. Khafizov",
+      "I. Kiselev",
+      "D. Melnikov",
+      "I. Koltsov",
+      "S. Kudashev",
+      "D. Shiltsov",
+      "M. Obozov",
+      "S. Krymskii",
+      "V. Kirova",
+      "E. V. Konstantinova",
+      "A. Soibelman",
+      "S. Galkin",
+      "L. Grunwald",
+      "A. Kotov",
+      "A. Alexandrov",
+      "S. Lytkin",
+      "D. Fedoriaka",
+      "A. Chevychelov",
+      "Z. Kogan",
+      "A. Natyrova",
+      "L. Cheldieva",
+      "O. Nikitina",
+      "S. Fironov",
+      "A. Vakhrushev",
+      "A. Lukyanenko",
+      "V. Ilin",
+      "D. Gorodkov",
+      "N. Bogachev",
+      "I. Gaiur",
+      "M. Zaitsev",
+      "F. Petrov",
+      "L. Petrov",
+      "T. Gaintseva",
+      "A. Gavrilova",
+      "M. N. Smirnov",
+      "N. Kalinin",
+      "A. Khan",
+      "K. Jung",
+      "H. Mousset",
+      "H. Isambert",
+      "O. Debeaupuis"
+    ],
+    "locator": "§8.5, Conjecture 11, printed p. 57, complete k = 4 clause for every n ≥ 6.",
+    "path": "README.md",
+    "prior_credit": "Chervov et al. printed the diameter formula as Conjecture 11. The stated lower bound in their Theorem 5 already implies a contradiction at n = 6. Its proof reverses the parity convention for the generated subgroup, whereas §8.1 gives the even-k symmetric-group setting. The fixed TrureTuring theorem supplies a Lean refutation via explicit four-cycle products and the reversal permutation.",
+    "revision": "ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
+    "sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7"
+  },
+  "source_digest": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7",
+  "sources": {
+    "README.md": {
+      "sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Cayley\nimport Mathlib.Combinatorics.SimpleGraph.Diam\nimport Mathlib.GroupTheory.Perm.List\nimport Mathlib.Tactic\n\n/-- The cycle sending `i` to `i + 1`, then `i + 2`, then `i + 3`, then back to `i`. -/\ndef CayleyPy4Conjecture11.cycle (n i : ℕ) (h : i + 4 ≤ n) : Equiv.Perm (Fin n) :=\n  ([⟨i, by omega⟩, ⟨i + 1, by omega⟩, ⟨i + 2, by omega⟩,\n    ⟨i + 3, by omega⟩] : List (Fin n)).formPerm\n\n/-- The consecutive four-cycles and their inverses, with starting indices from 0 to `n - 4`. -/\ndef CayleyPy4Conjecture11.generators (n : ℕ) : Set (Equiv.Perm (Fin n)) :=\n  {g | ∃ (i : ℕ) (h : i + 4 ≤ n),\n    g = CayleyPy4Conjecture11.cycle n i h ∨ g = (CayleyPy4Conjecture11.cycle n i h)⁻¹}\n\n/-- The Cayley graph on the full symmetric group for these inverse-closed generators. -/\ndef CayleyPy4Conjecture11.graph (n : ℕ) : SimpleGraph (Equiv.Perm (Fin n)) :=\n  SimpleGraph.mulCayley (CayleyPy4Conjecture11.generators n)\n\n/-- The rational expression printed in Conjecture 11. -/\ndef CayleyPy4Conjecture11.formula (n : ℕ) : ℚ :=\n  if n % 3 = 2 then (n : ℚ) * ((n : ℚ) - 1) / 6 + 2 / 3\n  else (n : ℚ) * ((n : ℚ) - 1) / 6 - 1\n\n/-- For every `n ≥ 6`, the diameter is finite and equals the printed expression. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    ∃ d : ℕ, (CayleyPy4Conjecture11.graph n).ediam = (d : ℕ∞) ∧\n      (d : ℚ) = CayleyPy4Conjecture11.formula n\n",
+    "state": "preparing",
+    "target_digest": "e0e088e4c74f2b4531a09168381161cfe7a7a3c33d3dd9af05f3acbfbc68419d"
+  },
+  "target_id": "proposition"
+}
