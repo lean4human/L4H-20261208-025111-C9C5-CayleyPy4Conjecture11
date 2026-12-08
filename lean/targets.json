@@ -24,6 +24,30 @@
           "value": "直径衡量任意两个置换之间最少需要多少次连续四循环操作，再对所有置换对取最大值。猜想按模三余数逐类给出这个最大值的精确公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed rank is six. The exact list of six generators and their action were checked in Lean. The formula gives four there and the reversal is at distance five.",
+        "correspondence": {
+          "conclusion": "For each eligible rank the graph diameter is finite and is exactly the applicable rational branch.",
+          "correspondence": "Fin n realizes the positions, Equiv.Perm the full group, List.formPerm the forward cycles, mulCayley the undirected right edges, and ediam the extended natural diameter. The proposition has the printed positive direction.",
+          "definitions": "The group is S_n on {0,…,n−1}, with right edges for nonwrapped consecutive four-cycles and their inverses, and shortest-path diameter.",
+          "hypotheses": "k is fixed at four. Every integer n ≥ 6 is included, equivalently every natural n ≥ 6.",
+          "reviewer": "site-review-Ethht36VxI2pFnqpQQBzxX0E2NxbU9CAAySMOGVF-Mw",
+          "scope": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+          "source_statement": "Conjecture 11 prints the piecewise D₄(n) formula starting at n = 6."
+        },
+        "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+        "domains": "n ranges over natural numbers at least six, starting indices are bounded by i + 4 ≤ n, and the generators act on Fin n.",
+        "evidence": {
+          "audit_sha256": "8c46a3c4ea98f67f73e47cda28def7bc5da538d444b5fd30bf928cbd054263da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5dd79324c418490e9213aff2c5daa906725105061be7ef42f1a12d66f9c6148b"
+        },
+        "nonvacuity": "At six the group has 720 vertices, all reached by the inverse-closed moves in an independent enumeration. The quantifier covers all three residue classes.",
+        "preparer": "site-publication-ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
+        "reviewer": "site-review-Ethht36VxI2pFnqpQQBzxX0E2NxbU9CAAySMOGVF-Mw",
+        "source_sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7",
+        "target_digest": "e0e088e4c74f2b4531a09168381161cfe7a7a3c33d3dd9af05f3acbfbc68419d"
+      },
       "source": {
         "authors": [
           "A. Chervov",
@@ -77,7 +101,7 @@
         "revision": "ff4d5d327239ea37a2d98ae5f4d54be2b1cc937a",
         "sha256": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0e088e4c74f2b4531a09168381161cfe7a7a3c33d3dd9af05f3acbfbc68419d"
     }
   }

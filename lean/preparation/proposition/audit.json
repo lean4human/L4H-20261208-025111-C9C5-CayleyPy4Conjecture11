@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Six is included and no larger cutoff is imposed.",
+      "clause": "universal-range",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "Positive universal equation for the finite diameter.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "The natural domain contains n = 6.",
+      "quantifiers": "All natural ranks n at least six.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At six there are six moves on 720 vertices.",
+      "clause": "group-and-edges",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "Vertices are the full group Equiv.Perm (Fin n). The inverse-closed set makes symmetrized right multiplication agree with g ↦ gs.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "Every generator is a nonidentity permutation and the rank-six graph is connected.",
+      "quantifiers": "Every pair of adjacent vertices is compared in the word metric.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last start n − 4 is included and the window stays within Fin n.",
+      "clause": "consecutive-generators",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "List.formPerm on four distinct entries takes each entry to the next cyclically and fixes the complement. The set adjoins its inverse.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "At n = 6 starts 0, 1 and 2 all occur.",
+      "quantifiers": "Every natural start i with i + 4 ≤ n.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the allowed range the source generators generate S_n, as stated in §8.1.",
+      "clause": "diameter-meaning",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "Mathlib ediam takes the supremum of extended shortest distances. Its equality to an embedded natural binds a finite value.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "The definition of ediam keeps infinite distances distinct from finite ones.",
+      "quantifiers": "The diameter covers the shortest distance over all vertex pairs.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the printed value is 4 and at n = 7 it is 6.",
+      "clause": "residues-zero-one",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "The else branch covers those two residues and computes the printed rational expression.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "The residue classes both occur in the domain.",
+      "quantifiers": "Every n in residues zero and one modulo three.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 8 the printed value is 10.",
+      "clause": "residue-two",
+      "conclusion": "The frozen Lean expresses the corresponding clause of the printed positive diameter formula.",
+      "definitions": "The explicit branch computes the printed rational expression without truncating a fraction.",
+      "dependencies": "Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target uses SimpleGraph.mulCayley, ediam and List.formPerm. The separate refutation is in pinned TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "hypotheses": "Rank n ≥ 6, with k fixed to four and inverse-closed nonwrapped moves.",
+      "nonvacuity": "The residue-two class occurs in the domain.",
+      "quantifiers": "Every n in residue two modulo three.",
+      "scope_and_credit": "Chervov et al., arXiv:2603.22195v1, §8.5 Conjecture 11 p. 57, k = 4 for all n ≥ 6. §8.1 p. 55 gives the generators and §10.1 p. 122 gives the symmetric word metric on the full group.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5dd79324c418490e9213aff2c5daa906725105061be7ef42f1a12d66f9c6148b",
+  "repository": "lean4human/L4H-20261208-025111-C9C5-CayleyPy4Conjecture11",
+  "reviewer_operation": "site-review-Ethht36VxI2pFnqpQQBzxX0E2NxbU9CAAySMOGVF-Mw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and both portal languages give the same two residue branches on the full S_n Cayley graph from n = 6. The six clause anchors cover rank, index and action, right edges, the diameter and both numerical branches. The accompanying OGF gives an associated series. Theorem 5 is credited for the resulting negative answer, and the frozen proposition expresses the formula printed as Conjecture 11.",
+  "source_digest": "f2d97697c88959a3eee2237a45fb4b613c3b8cca6c6e3f5936a3e4a0d2e9bce7",
+  "target_id": "proposition"
+}
